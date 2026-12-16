@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1571" height="732" viewBox="0 0 1571 732" role="img" aria-labelledby="title description">
+  <title id="title">Persistent computers for AI agents · Architecture and data flow</title>
+  <desc id="description">Bot: Scout (research) own thread + memory → persistent AgentComputer (survives updates). Bot: Wrench (coding) own thread + memory → persistent AgentComputer (survives updates). Bot: Scout (research) own thread + memory → ActionLayer. Bot: Wrench (coding) own thread + memory → ActionLayer. ActionLayer → Plugin / connector (preferred). ActionLayer → Browser fallback (pixels) (no plugin). Browser fallback (pixels) → Human owner (blocked step (2FA/CAPTCHA)). Human owner → shared browser cookies (takeover: unblock, return control). Human owner → masked CLI credentials (masked secret request).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+  </defs>
+  <rect x="1" y="1" width="1569" height="730" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="990" height="362" rx="17"/>
+    <rect class="panel" x="28" y="178" width="950" height="172" rx="17"/>
+    <g class="gray"><path d="M524.2,146.19 C523.93,151.74 523.64,157.7 523.34,163.95" class="edge-bg"/><path d="M524.2,146.19 C523.93,151.74 523.64,157.7 523.34,163.95" class="edge"/><polygon class="arrow" points="526.95,163.96 522.85,174.07 519.75,163.61"/></g>
+    <g class="gray"><path d="M734.68,146.42 C717.08,153.9 699.02,162.27 682.1,171.3" class="edge-bg"/><path d="M734.68,146.42 C717.08,153.9 699.02,162.27 682.1,171.3" class="edge"/><polygon class="arrow" points="684.2,174.26 673.44,176.09 680.71,167.95"/></g>
+    <g class="gray"><path d="M662.33,141.33 C671,143.02 679.61,144.59 688,146 753.25,156.94 923.97,150.18 984,178 1019.33,194.38 1050.95,225.01 1073.29,250.83" class="edge-bg"/><path d="M662.33,141.33 C671,143.02 679.61,144.59 688,146 753.25,156.94 923.97,150.18 984,178 1019.33,194.38 1050.95,225.01 1073.29,250.83" class="edge"/><polygon class="arrow" points="1075.89,248.32 1079.75,258.53 1070.36,252.95"/></g>
+    <g class="gray"><path d="M928.89,146.44 C947.73,155.7 967,166.35 984,178 1014.7,199.05 1045.05,227.81 1067.92,251.55" class="edge-bg"/><path d="M928.89,146.44 C947.73,155.7 967,166.35 984,178 1014.7,199.05 1045.05,227.81 1067.92,251.55" class="edge"/><polygon class="arrow" points="1070.38,248.9 1074.85,258.86 1065.15,253.86"/></g>
+    <g class="gray"><path d="M1103.19,330.33 C1100.13,357.09 1095.8,394.99 1092.39,424.86" class="edge-bg"/><path d="M1103.19,330.33 C1100.13,357.09 1095.8,394.99 1092.39,424.86" class="edge"/><polygon class="arrow" points="1095.99,425.06 1091.24,434.88 1088.83,424.24"/></g>
+    <g class="red"><path d="M1158.23,330.33 C1202.26,358.97 1265.92,400.39 1313.05,431.04" class="edge-bg"/><path d="M1158.23,330.33 C1202.26,358.97 1265.92,400.39 1313.05,431.04" class="edge"/><polygon class="arrow" points="1314.99,428.01 1321.66,436.65 1311.06,434.05"/></g>
+    <g class="red"><path d="M1263.43,507.47 C1162.78,537.4 1015.98,581.06 914.92,611.11" class="edge-bg"/><path d="M1263.43,507.47 C1162.78,537.4 1015.98,581.06 914.92,611.11" class="edge"/><polygon class="arrow" points="915.96,614.57 905.06,614.05 913.9,607.65"/></g>
+    <g class="gray"><path d="M750.02,611.7 C713.68,586.17 665.37,548.37 631,506.99 588.99,456.42 555.31,387.98 535.74,343.18" class="edge-bg"/><path d="M750.02,611.7 C713.68,586.17 665.37,548.37 631,506.99 588.99,456.42 555.31,387.98 535.74,343.18" class="edge"/><polygon class="arrow" points="532.54,344.87 531.79,333.98 539.16,342.03"/></g>
+    <g class="gray"><path d="M802.91,611.73 C806.48,549.57 814.18,415.67 818.29,344.2" class="edge-bg"/><path d="M802.91,611.73 C806.48,549.57 814.18,415.67 818.29,344.2" class="edge"/><polygon class="arrow" points="814.67,344.37 818.86,334.29 821.86,344.78"/></g>
+    <rect fill="var(--cluster)" x="416.5" y="12" width="173" height="34" rx="8"/><text x="503" y="34.6" class="head">one user account</text>
+    <rect fill="var(--cluster)" x="340" y="182" width="326" height="56" rx="8"/><text x="503" y="204.6" class="head">persistent AgentComputer (survives</text><text x="503" y="226.6" class="head">updates)</text>
+    <g class="ink"><rect class="node" x="48.5" y="262" width="301" height="68" rx="14"/><circle class="well" cx="79.5" cy="296" r="20"/><use xlink:href="#i-file" transform="translate(66.3,282.8) scale(.55)"/><text x="220" y="302" class="main">/workspace (durable files)</text></g>
+    <g class="violet"><rect class="node" x="377" y="262" width="280" height="68" rx="14"/><circle class="well" cx="408" cy="296" r="20"/><use xlink:href="#i-eye" transform="translate(394.8,282.8) scale(.55)"/><text x="538" y="302" class="main">shared browser cookies</text></g>
+    <g class="blue"><rect class="node" x="683.5" y="262" width="275" height="68" rx="14"/><circle class="well" cx="714.5" cy="296" r="20"/><use xlink:href="#i-filter" transform="translate(701.3,282.8) scale(.55)"/><text x="842" y="302" class="main">masked CLI credentials</text></g>
+    <g class="ink"><rect class="node" x="390" y="70" width="272" height="76" rx="14"/><circle class="well" cx="421" cy="108" r="20"/><use xlink:href="#i-search" transform="translate(407.8,94.8) scale(.55)"/><text x="547" y="102.5" class="main">Bot: Scout (research)</text><text x="547" y="125.5" class="sub">own thread + memory</text></g>
+    <g class="ink"><rect class="node" x="702" y="70" width="272" height="76" rx="14"/><circle class="well" cx="733" cy="108" r="20"/><use xlink:href="#i-doc" transform="translate(719.8,94.8) scale(.55)"/><text x="859" y="102.5" class="main">Bot: Wrench (coding)</text><text x="859" y="125.5" class="sub">own thread + memory</text></g>
+    <g class="blue"><rect class="node" x="701" y="611.99" width="200" height="68" rx="14"/><circle class="well" cx="732" cy="645.99" r="20"/><use xlink:href="#i-eye" transform="translate(718.8,632.79) scale(.55)"/><text x="822" y="651.99" class="main">Human owner</text></g>
+    <g class="green"><rect class="node" x="968.5" y="438.99" width="237" height="68" rx="14"/><circle class="well" cx="999.5" cy="472.99" r="20"/><use xlink:href="#i-check" transform="translate(986.3,459.79) scale(.55)"/><text x="1108" y="478.99" class="main">Plugin / connector</text></g>
+    <g class="violet"><rect class="node" x="1233" y="438.99" width="286" height="68" rx="14"/><circle class="well" cx="1264" cy="472.99" r="20"/><use xlink:href="#i-eye" transform="translate(1250.8,459.79) scale(.55)"/><text x="1397" y="478.99" class="main">Browser fallback (pixels)</text></g>
+    <g class="violet"><rect class="node" x="1017.5" y="262" width="179" height="68" rx="14"/><circle class="well" cx="1048.5" cy="296" r="20"/><use xlink:href="#i-target" transform="translate(1035.3,282.8) scale(.55)"/><text x="1128" y="302" class="main">ActionLayer</text></g>
+    <g class="gray"><rect class="pill" x="1101.6" y="382" width="95" height="30" rx="10"/><text x="1149.1" y="402.6" class="badge">preferred</text></g>
+    <g class="red"><rect class="pill" x="1293" y="382" width="96" height="30" rx="10"/><text x="1341" y="402.6" class="badge">no plugin</text></g>
+    <g class="red"><rect class="pill" x="1177.6" y="533.99" width="146" height="51" rx="10"/><text x="1250.6" y="554.59" class="badge">blocked step</text><text x="1250.6" y="575.59" class="badge">(2FA/CAPTCHA)</text></g>
+    <g class="gray"><rect class="pill" x="635" y="447.49" width="164" height="51" rx="10"/><text x="717" y="468.09" class="badge">takeover: unblock,</text><text x="717" y="489.09" class="badge">return control</text></g>
+    <g class="gray"><rect class="pill" x="816.66" y="447.49" width="132" height="51" rx="10"/><text x="882.66" y="468.09" class="badge">masked secret</text><text x="882.66" y="489.09" class="badge">request</text></g>
+  </g>
+</svg>

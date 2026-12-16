@@ -1,4 +1,4 @@
-# persistent-agent-computer
+# Persistent computers for AI agents
 
 A dependency-free, runnable simulation of the **machine-per-person** architecture for hosted AI agents: one always-on cloud computer per user account, shared by every named bot that user creates, instead of one throwaway sandbox per task.
 
@@ -17,39 +17,17 @@ This project makes those design choices concrete and testable:
 
 | File | Responsibility |
 |---|---|
-| `computer.py` | `AgentComputer` (durable `/workspace`, shared cookies, masked credentials, boot/recovery lifecycle) plus the three contrasting per-task state models: `SnapshotSandbox`, `RecycledSandbox`, `CookieOnlySession`. |
-| `bots.py` | `Bot` (name + primary job + description, persistent thread) and `WorkingMemory` (facts / preferences / summaries); `Bot.duplicate()` copies settings but not memory. |
-| `actions.py` | `ActionLayer` routing: `Plugin` connectors → browser fallback → `Human` takeover flow; masked secret intake. |
-| `demo.py` | Six-scene walkthrough tying it all together. |
-| `test_sim.py` | Unit tests for durability, sharing, memory isolation, action routing, and what each per-task model loses. |
+| [`computer.py`](computer.py) | `AgentComputer` (durable `/workspace`, shared cookies, masked credentials, boot/recovery lifecycle) plus the three contrasting per-task state models: `SnapshotSandbox`, `RecycledSandbox`, `CookieOnlySession`. |
+| [`bots.py`](bots.py) | `Bot` (name + primary job + description, persistent thread) and `WorkingMemory` (facts / preferences / summaries); `Bot.duplicate()` copies settings but not memory. |
+| [`actions.py`](actions.py) | `ActionLayer` routing: `Plugin` connectors → browser fallback → `Human` takeover flow; masked secret intake. |
+| [`demo.py`](demo.py) | Six-scene walkthrough tying it all together. |
+| [`test_sim.py`](test_sim.py) | Unit tests for durability, sharing, memory isolation, action routing, and what each per-task model loses. |
 
 How the pieces fit: `demo.py` and `test_sim.py` drive `Bot`s (from `bots.py`), which all hold a reference to one `AgentComputer` (from `computer.py`); `ActionLayer` (from `actions.py`) reads and writes that same computer's cookie/credential stores, which is exactly why a sign-in done once (by takeover or otherwise) serves every bot on the account.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph account["one user account"]
-        subgraph machine["persistent AgentComputer (survives updates)"]
-            WS["/workspace (durable files)"]
-            CK["shared browser cookies"]
-            CR["masked CLI credentials"]
-        end
-        B1["Bot: Scout (research)\nown thread + memory"]
-        B2["Bot: Wrench (coding)\nown thread + memory"]
-    end
-    H["Human owner"]
-    P["Plugin / connector"]
-    BR["Browser fallback (pixels)"]
-    B1 --> machine
-    B2 --> machine
-    B1 & B2 --> AL["ActionLayer"]
-    AL -->|"preferred"| P
-    AL -->|"no plugin"| BR
-    BR -->|"blocked step (2FA/CAPTCHA)"| H
-    H -->|"takeover: unblock, return control"| CK
-    H -->|"masked secret request"| CR
-```
+![Persistent computers for AI agents · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
